@@ -1,34 +1,13 @@
-class Solution:
-    def myAtoi(self, s: str) -> int:
-        s = s.strip()
-        if not s:
-            return 0
+import re
 
-        sign = 1
-        i = 0 
-        result = 0
+def isMatch(self, s: str, p: str) -> bool:
+    result = False
+    pattern =  re.compile(r'a*')
+    if s == p:
+        result = True
+    else:
+        result = bool(pattern.fullmatch(s))
+    
+    print(result)
 
-        # check the sign
-        if s[0] in ['-','+']:
-            if s[0]== '-':
-                sign = -1
-                i += 1
-
-            
-
-        # convert the s to digit
-        while i<len(s) and s[i].isdigit():
-            result = result*10 + int(s[i])
-            i += 1
-
-        result = result*sign
-
-        if result < -2**31:
-            result = -2**31
-        if result>(2**31)-1:
-            result = (2**31)-1
-        return result
-
-
-        
-        
+isMatch("a","aa","a*")
